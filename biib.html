@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بيب الذكي - Parking Point</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #19223A;
+            font-family: 'Cairo', 'Segoe UI', Arial, sans-serif;
+            color: #FFFFFF;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background-color: #0F1820;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #FFD600;
+        }
+        
+        .header h1 {
+            color: #FFD600;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .bot-avatar {
+            width: 40px;
+            height: 40px;
+            background-color: #FFD600;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #19223A;
+            font-weight: bold;
+            font-size: 24px;
+        }
+        
+        .back-btn {
+            background-color: #FFD600;
+            color: #19223A;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .back-btn:hover {
+            background-color: #FFF000;
+        }
+        
+        .chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-height: 0;
+        }
+        
+        .biib-shell {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 280px;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .sidebar {
+            background-color: #0F1820;
+            border: 1px solid #1A4A8A;
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .sidebar h2 {
+            color: #FFD600;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+
+        .sidebar p {
+            color: #F3F4F6;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .faq-item {
+            background-color: #19223A;
+            border: 1px solid #1A4A8A;
+            border-radius: 12px;
+            color: #F3F4F6;
+            padding: 12px 14px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            font-size: 14px;
+        }
+
+        .faq-item:hover {
+            background-color: #1A4A8A;
+            border-color: #FFD600;
+            color: #FFD600;
+        }
+
+        .messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .message {
+            display: flex;
+            gap: 12px;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .message.user {
+            justify-content: flex-end;
+        }
+        
+        .message-content {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+        
+        .message.bot .message-content {
+            background-color: #0F1820;
+            border: 1px solid #1A4A8A;
+            color: #FFFFFF;
+        }
+        
+        .message.user .message-content {
+            background-color: #FFD600;
+            color: #19223A;
+            font-weight: 500;
+        }
+        
+        .input-area {
+            padding: 20px;
+            background-color: #0F1820;
+            border-top: 1px solid #1A4A8A;
+            display: flex;
+            gap: 12px;
+        }
+        
+        .input-area input {
+            flex: 1;
+            padding: 12px 16px;
+            background-color: #19223A;
+            border: 1px solid #1A4A8A;
+            border-radius: 8px;
+            color: #FFFFFF;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 14px;
+        }
+        
+        .input-area input::placeholder {
+            color: #F3F4F6;
+        }
+        
+        .input-area input:focus {
+            outline: none;
+            border-color: #FFD600;
+            box-shadow: 0 0 8px rgba(255, 214, 0, 0.2);
+        }
+        
+        .send-btn {
+            background-color: #FFD600;
+            color: #19223A;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .send-btn:hover {
+            background-color: #FFF000;
+            transform: translateY(-2px);
+        }
+        
+        .quick-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 16px;
+        }
+        
+        .quick-btn {
+            background-color: #1A4A8A;
+            border: 1px solid #FFD600;
+            color: #FFFFFF;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .quick-btn:hover {
+            background-color: #FFD600;
+            color: #19223A;
+        }
+
+        @media (max-width: 768px) {
+            .header {flex-direction: column;align-items: flex-start;gap:12px;}
+            .message-content {max-width: 100%;}
+            .input-area {flex-direction: column;}
+            .input-area button {width: 100%;}
+            .quick-buttons {grid-template-columns: 1fr;}
+            .chat-container {min-height: 0;}
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <h1>بيب الذكي</h1>
+            <div class="bot-avatar">🤖</div>
+        </div>
+        <a href="index.html" class="back-btn">← العودة</a>
+    </div>
+    
+    <div class="biib-shell">
+        <div class="chat-container">
+            <div class="messages" id="messagesContainer"></div>
+            
+            <div class="input-area">
+                <input type="text" id="messageInput" placeholder="اكتب رسالتك..." autocomplete="off">
+                <button class="send-btn" onclick="sendMessage()">إرسال</button>
+            </div>
+        </div>
+
+        <aside class="sidebar">
+            <h2>أسئلة شائعة</h2>
+            <p>اضغط على أي سؤال لتجربة بيب بسرعة.</p>
+            <div class="faq-item" onclick="sendFAQ('كيف احجز موقف؟')">كيف احجز موقف؟</div>
+            <div class="faq-item" onclick="sendFAQ('ما هي الأسعار؟')">ما هي الأسعار؟</div>
+            <div class="faq-item" onclick="sendFAQ('أين أقرب موقف؟')">أين أقرب موقف؟</div>
+            <div class="faq-item" onclick="sendFAQ('كيف أستخدم التطبيق في الجوال؟')">كيف أستخدم التطبيق في الجوال؟</div>
+            <div class="faq-item" onclick="sendFAQ('أريد دعمًا')">أريد دعمًا</div>
+        </aside>
+    </div>
+    
+    <script>
+        const responses = [
+            {
+                keys: ['مرحبا', 'أهلا', 'اهلا', 'هلا', 'السلام عليكم', 'السلام'],
+                answer: '👋 مرحباً! أنا بيب، مساعدك الذكي في Parking Point. كيف أستطيع مساعدتك اليوم؟'
+            },
+            {
+                keys: ['سعر', 'تكلفة', 'الأسعار', 'كم السعر', 'كم', 'الفلوس'],
+                answer: '💰 الأسعار الحالية:\n• 1 ساعة: 5 ريال\n• 2 ساعة: 9 ريال\n• 4 ساعات: 16 ريال\n• يوم كامل: 40 ريال'
+            },
+            {
+                keys: ['حجز', 'أحجز', 'حابة أحجز', 'طريقة الحجز', 'كيف احجز', 'اريد احجز', 'أريد احجز'],
+                answer: '📅 للحجز، انتقل إلى صفحة الحجز واختر الموقع، تاريخ الحجز، ووقت البداية. ثم اضغط زر التأكيد لإتمام العملية.'
+            },
+            {
+                keys: ['موقع', 'مواقع', 'المواقف', 'أين', 'خريطة', 'أقرب', 'قريب'],
+                answer: '🏢 لدينا الآن عدة مواقع:\n1. الشركة الرئيسية (12 موقف متاح)\n2. المجمع التجاري (8 مواقف متاحة)\n3. مول الفرسان (5 مواقف متاحة)\nيمكنك اختيار الموقع الأنسب في صفحة حجز المواقف.'
+            },
+            {
+                keys: ['دعم', 'مساعدة', 'شكوى', 'استفسار', 'خدمة العملاء'],
+                answer: '🆘 إذا كنت تحتاج دعمًا، انتقل إلى صفحة الدعم أو استخدم الدردشة هنا لأسئلة سريعة. نحن متواجدون دائمًا للمساعدة.'
+            },
+            {
+                keys: ['متوافق', 'جوال', 'هاتف', 'تطبيق', 'موبايل', 'شاشة'],
+                answer: '📱 التطبيق مصمم للعمل على الهاتف والموبايل. إذا واجهت أي مشكلة في العرض، أخبرني وسأساعدك بتحسينها.'
+            },
+            {
+                keys: ['دفع', 'طريقة الدفع', 'وسيلة الدفع', 'بطاقة', 'فيزا', 'ما الدفع'],
+                answer: '💳 يمكنك الدفع إلكترونيًا عبر البطاقة أو التحويل البنكي حسب الصفحة المخصصة. إذا أردت تفاصيل أكثر، أخبرني وسأوضح لك الإجراء.'
+            },
+            {
+                keys: ['شكر', 'شكرا', 'جزاك', 'يعطيك العافية', 'ممتن'],
+                answer: '😊 على الرحب والسعة! إذا أردت استفسارًا جديدًا، أنا هنا دائمًا.'
+            }
+        ];
+
+        const CHAT_KEY = 'pp_biib_chat';
+        const defaultResponse = '🙂 آسف، لم أفهم تمامًا. جرب سؤال بيب عن: الأسعار، الحجز، المواقع، الدعم، أو طريقة الدفع.';
+
+        function normalizeText(text) {
+            return text.toLowerCase()
+                .replace(/[؟!.,،؛:\/\-\(\)\[\]"']/g, ' ')
+                .replace(/[\u064B-\u0652]/g, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function loadChat() {
+            const raw = localStorage.getItem(CHAT_KEY);
+            return raw ? JSON.parse(raw) : [];
+        }
+
+        function saveChat(messages) {
+            localStorage.setItem(CHAT_KEY, JSON.stringify(messages));
+        }
+
+        function addMessage(text, sender, persist = true) {
+            const messagesContainer = document.getElementById('messagesContainer');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            messageDiv.innerHTML = `<div class="message-content">${text}</div>`;
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            if (persist) {
+                const messages = loadChat();
+                messages.push({ sender, text, time: Date.now() });
+                saveChat(messages);
+            }
+        }
+
+        function renderAllMessages() {
+            const messagesContainer = document.getElementById('messagesContainer');
+            messagesContainer.innerHTML = '';
+            const messages = loadChat();
+            if (!messages.length) {
+                addMessage('👋 مرحباً! أنا بيب، مساعدك الذكي في Parking Point. كيف يمكنني مساعدتك اليوم؟', 'bot', true);
+                return;
+            }
+            messages.forEach(message => addMessage(message.text, message.sender, false));
+        }
+
+        function getResponse(message) {
+            const normalized = normalizeText(message);
+            const matched = responses.find(item => item.keys.some(key => normalized.includes(normalizeText(key))));
+            return matched ? matched.answer : defaultResponse;
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            if (!message) return;
+            addMessage(message, 'user');
+            input.value = '';
+            setTimeout(() => {
+                const response = getResponse(message);
+                addMessage(response, 'bot');
+            }, 500);
+        }
+
+        function sendFAQ(question) {
+            document.getElementById('messageInput').value = question;
+            sendMessage();
+        }
+
+        document.getElementById('messageInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        window.addEventListener('load', renderAllMessages);
+    </script>
+</body>
+</html>

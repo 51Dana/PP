@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حجز موقف - Parking Point</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #19223A;
+            font-family: 'Cairo', 'Segoe UI', Arial, sans-serif;
+            color: #FFFFFF;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background-color: #0F1820;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #FFD600;
+        }
+        
+        .header h1 {
+            color: #FFD600;
+            font-size: 24px;
+        }
+        
+        .back-btn {
+            background-color: #FFD600;
+            color: #19223A;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .back-btn:hover {
+            background-color: #FFF000;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 24px;
+        }
+        
+        .form-group label {
+            display: block;
+            color: #FFD600;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            background-color: #0F1820;
+            border: 1px solid #1A4A8A;
+            border-radius: 8px;
+            color: #FFFFFF;
+            font-size: 14px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        
+        .form-group input::placeholder {
+            color: #F3F4F6;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #FFD600;
+            box-shadow: 0 0 8px rgba(255, 214, 0, 0.2);
+        }
+        
+        .location-select {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .location-card {
+            background-color: #0F1820;
+            border: 2px solid #1A4A8A;
+            padding: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .location-card:hover {
+            border-color: #FFD600;
+            background-color: #1A4A8A;
+        }
+        
+        .location-card.selected {
+            border-color: #FFD600;
+            background-color: #FFD600;
+            color: #19223A;
+        }
+        
+        .price-info {
+            background-color: #0F1820;
+            border: 1px solid #1A4A8A;
+            padding: 16px;
+            border-radius: 8px;
+            margin: 24px 0;
+        }
+        
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+        
+        .price-row.total {
+            border-top: 1px solid #1A4A8A;
+            padding-top: 12px;
+            font-weight: bold;
+            color: #FFD600;
+        }
+        
+        .buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 32px;
+        }
+        
+        .btn {
+            padding: 14px 32px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background-color: #FFD600;
+            color: #19223A;
+        }
+        
+        .btn-primary:hover {
+            background-color: #FFF000;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: #1A4A8A;
+            color: #FFFFFF;
+            border: 1px solid #FFD600;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #0F1820;
+            border-color: #FFF000;
+        }
+
+        @media (max-width: 768px) {
+            .location-select {
+                grid-template-columns: 1fr;
+            }
+            .buttons {
+                grid-template-columns: 1fr;
+            }
+            .buttons .btn {
+                width: 100%;
+            }
+            .container {
+                padding: 20px 16px;
+            }
+            .form-group {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🅿️ حجز موقف</h1>
+        <a href="index.html" class="back-btn">← العودة</a>
+    </div>
+    
+    <div class="container">
+        <h2 style="color: #FFD600; margin-bottom: 24px; font-size: 20px;">اختر موقفك المفضل</h2>
+        
+        <div class="location-select">
+            <div class="location-card" onclick="selectLocation(this, 'الشركة الرئيسية')">
+                <h3>🏢 الشركة الرئيسية</h3>
+                <p style="color: #F3F4F6; font-size: 12px; margin-top: 8px;">12 موقف متاح</p>
+            </div>
+            <div class="location-card" onclick="selectLocation(this, 'المجمع التجاري')">
+                <h3>🏪 المجمع التجاري</h3>
+                <p style="color: #F3F4F6; font-size: 12px; margin-top: 8px;">8 مواقف متاحة</p>
+            </div>
+            <div class="location-card" onclick="selectLocation(this, 'مول الفرسان')">
+                <h3>🏬 مول الفرسان</h3>
+                <p style="color: #F3F4F6; font-size: 12px; margin-top: 8px;">5 مواقف متاحة</p>
+            </div>
+        </div>
+        
+        <form id="bookingForm">
+            <div class="form-group">
+                <label>المكان المختار:</label>
+                <input type="text" id="selectedLocation" placeholder="اختر موقف" readonly>
+            </div>
+            
+            <div class="form-group">
+                <label>رقم لوحة السيارة:</label>
+                <input type="text" id="plateNumber" placeholder="مثال: 1234 أ ب ج" required>
+            </div>
+            
+            <div class="form-group">
+                <label>تاريخ الحجز:</label>
+                <input type="date" id="bookingDate" required>
+            </div>
+            
+            <div class="form-group">
+                <label>وقت البداية:</label>
+                <input type="time" id="startTime" required>
+            </div>
+            
+            <div class="form-group">
+                <label>مدة الحجز (ساعات):</label>
+                <select id="durationSelect" required>
+                    <option>1 ساعة - 5 ريال</option>
+                    <option>2 ساعة - 9 ريال</option>
+                    <option>4 ساعات - 16 ريال</option>
+                    <option>8 ساعات - 28 ريال</option>
+                    <option>يوم كامل - 40 ريال</option>
+                </select>
+            </div>
+            
+            <div id="bookingMessage" style="margin-bottom:16px;display:none;padding:16px;border-radius:10px;font-size:14px;"></div>
+            <div class="price-info">
+                <div class="price-row">
+                    <span>سعر الساعة:</span>
+                    <span id="rate">5 ريال</span>
+                </div>
+                <div class="price-row">
+                    <span>المدة:</span>
+                    <span id="duration">1 ساعة</span>
+                </div>
+                <div class="price-row">
+                    <span>رسوم التطبيق (10%):</span>
+                    <span id="fee">0.50 ريال</span>
+                </div>
+                <div class="price-row total">
+                    <span>المجموع:</span>
+                    <span id="total">5.50 ريال</span>
+                </div>
+            </div>
+            
+            <div class="buttons">
+                <button type="button" class="btn btn-secondary" onclick="history.back()">إلغاء</button>
+                <button type="submit" class="btn btn-primary">إتمام الحجز ✓</button>
+            </div>
+        </form>
+
+        <div id="recentBookings" class="price-info" style="display:none; margin-top: 24px;">
+            <h3 style="color:#FFD600;margin-bottom:12px">الحجوزات الأخيرة</h3>
+            <div id="bookingsList" style="display:grid;gap:12px"></div>
+        </div>
+    </div>
+    
+    <script>
+        const DURATION_OPTIONS = {
+            '1 ساعة - 5 ريال': { hours: 1, rate: 5 },
+            '2 ساعة - 9 ريال': { hours: 2, rate: 9 },
+            '4 ساعات - 16 ريال': { hours: 4, rate: 16 },
+            '8 ساعات - 28 ريال': { hours: 8, rate: 28 },
+            'يوم كامل - 40 ريال': { hours: 24, rate: 40 }
+        };
+        const BOOKING_KEY = 'pp_parking_bookings';
+
+        function getBookings() {
+            const raw = localStorage.getItem(BOOKING_KEY);
+            return raw ? JSON.parse(raw) : [];
+        }
+
+        function saveBookings(bookings) {
+            localStorage.setItem(BOOKING_KEY, JSON.stringify(bookings));
+        }
+
+        function showBookingMessage(text, type = 'success') {
+            const box = document.getElementById('bookingMessage');
+            box.style.display = 'block';
+            box.style.backgroundColor = type === 'success' ? 'rgba(16, 185, 129, 0.12)' : 'rgba(239, 68, 68, 0.12)';
+            box.style.border = type === 'success' ? '1px solid #0F766E' : '1px solid #B91C1C';
+            box.style.color = type === 'success' ? '#A7F3D0' : '#FECACA';
+            box.textContent = text;
+        }
+
+        function renderBookings() {
+            const bookings = getBookings();
+            const wrapper = document.getElementById('recentBookings');
+            const list = document.getElementById('bookingsList');
+            if (!bookings.length) {
+                wrapper.style.display = 'none';
+                return;
+            }
+            wrapper.style.display = 'block';
+            list.innerHTML = '';
+            bookings.slice().reverse().forEach(booking => {
+                const card = document.createElement('div');
+                card.style.backgroundColor = '#0F1820';
+                card.style.border = '1px solid #1A4A8A';
+                card.style.borderRadius = '12px';
+                card.style.padding = '14px';
+                card.innerHTML = `
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px">
+                        <strong style="color:#FFD600">${booking.location}</strong>
+                        <span style="color:#F3F4F6;font-size:13px">${booking.date} ${booking.time}</span>
+                    </div>
+                    <div style="color:#F3F4F6;font-size:14px;line-height:1.6">
+                        لوحة: ${booking.plate} · المدة: ${booking.durationLabel} · الإجمالي: ${booking.total} ريال
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        function updatePrice() {
+            const durationSelect = document.getElementById('durationSelect');
+            const selected = durationSelect.value;
+            const data = DURATION_OPTIONS[selected];
+            if (!data) return;
+            const fee = +(data.rate * 0.1).toFixed(2);
+            const total = +(data.rate + fee).toFixed(2);
+            document.getElementById('rate').textContent = `${data.rate} ريال`;
+            document.getElementById('duration').textContent = `${data.hours} ساعة`;
+            document.getElementById('fee').textContent = `${fee} ريال`;
+            document.getElementById('total').textContent = `${total} ريال`;
+        }
+
+        function selectLocation(element, location) {
+            document.querySelectorAll('.location-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            document.getElementById('selectedLocation').value = location;
+        }
+
+        document.getElementById('durationSelect').addEventListener('change', updatePrice);
+        document.getElementById('bookingForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const location = document.getElementById('selectedLocation').value;
+            const plate = document.getElementById('plateNumber').value.trim();
+            const date = document.getElementById('bookingDate').value;
+            const time = document.getElementById('startTime').value;
+            const durationLabel = document.getElementById('durationSelect').value;
+            const durationData = DURATION_OPTIONS[durationLabel];
+
+            if (!location) {
+                showBookingMessage('الرجاء اختيار الموقع أولاً.', 'error');
+                return;
+            }
+            if (!plate || !date || !time) {
+                showBookingMessage('الرجاء ملء جميع الحقول قبل إتمام الحجز.', 'error');
+                return;
+            }
+
+            const fee = +(durationData.rate * 0.1).toFixed(2);
+            const total = +(durationData.rate + fee).toFixed(2);
+            const bookings = getBookings();
+            bookings.push({
+                location,
+                plate,
+                date,
+                time,
+                durationLabel,
+                total
+            });
+            saveBookings(bookings);
+            renderBookings();
+            showBookingMessage(`✅ تم حفظ الحجز بنجاح في ${location}. المجموع ${total} ريال.`);
+            this.reset();
+            document.getElementById('selectedLocation').value = location;
+            updatePrice();
+        });
+
+        window.addEventListener('load', function() {
+            updatePrice();
+            renderBookings();
+        });
+    </script>
+</body>
+</html>

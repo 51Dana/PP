@@ -1,0 +1,658 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking Point - حجز المواقف الذكي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #19223A;
+            font-family: 'Cairo', sans-serif;
+            color: #FFFFFF;
+            min-height: 100vh;
+        }
+        
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            width: 100%;
+            max-width: 1200px;
+            padding: 20px 16px;
+            margin: 0 auto;
+        }
+        
+        .logo-section {
+            width: 100%;
+            padding: 32px 0 16px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #0F1820;
+            border-bottom: 2px solid #FFD600;
+            gap: 24px;
+            direction: ltr;
+        }
+        
+        .logo {
+            width: min(180px, 100%);
+            height: auto;
+            border-radius: 16px;
+        }
+
+        .logo-text {
+            text-align: center;
+            direction: rtl;
+        }
+
+        .logo-text h1 {
+            margin-bottom: 8px;
+        }
+
+        .logo-text .description {
+            margin-bottom: 0;
+        }
+        
+        .content {
+            text-align: center;
+            max-width: 600px;
+            margin: 40px auto;
+            width: 100%;
+            padding: 0 16px;
+        }
+        
+        h1 {
+            font-size: 32px;
+            color: #FFD600;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .description {
+            font-size: 18px;
+            color: #F3F4F6;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .tagline {
+            font-size: 16px;
+            color: #FFD600;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+        
+        .cta-button {
+            background-color: #FFD600;
+            color: #19223A;
+            border: none;
+            padding: 16px 50px;
+            font-size: 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(255, 214, 0, 0.2);
+            margin-bottom: 40px;
+        }
+        
+        .cta-button:hover {
+            background-color: #FFF000;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(255, 214, 0, 0.3);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+            width: 100%;
+        }
+        
+        .feature-card {
+            background-color: #0F1820;
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid #1A4A8A;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            background-color: #1A4A8A;
+            border-color: #FFD600;
+        }
+        
+        .feature-card h3 {
+            color: #FFD600;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+        
+        .feature-card p {
+            color: #F3F4F6;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .footer {
+            text-align: center;
+            color: #F3F4F6;
+            font-size: 14px;
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 24px;
+            }
+            
+            .description {
+                font-size: 16px;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .logo-section {
+                flex-direction: column;
+                gap: 12px;
+                direction: rtl;
+                align-items: center;
+                padding: 24px 16px 16px;
+            }
+
+            .cta-button {
+                width: 100%;
+                padding: 14px 20px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .logo-section {
+                padding: 18px 12px 14px;
+            }
+
+            .logo {
+                width: 120px;
+                height: 120px;
+                object-fit: contain;
+            }
+
+            .content {
+                margin: 24px auto;
+                padding: 0 12px;
+            }
+
+            .features {
+                gap: 16px;
+            }
+
+            .feature-card {
+                padding: 20px;
+            }
+
+            .cta-button {
+                font-size: 15px;
+                padding: 13px 18px;
+            }
+        }
+        /* Side panel (footer as slide-out) */
+        #pp-panel-toggle{
+            position:fixed !important;
+            z-index:10001 !important;
+            top:20px !important;
+            right:20px !important;
+            width:50px !important;
+            height:50px !important;
+            display:flex !important;
+            flex-direction:column !important;
+            justify-content:center !important;
+            align-items:center !important;
+            gap:6px !important;
+            background:#19223A !important;
+            color:#FFD600 !important;
+            border-radius:12px !important;
+            padding:10px !important;
+            border:none !important;
+            cursor:pointer !important;
+            transition:all 0.3s ease !important;
+            box-shadow:0 4px 12px rgba(255, 214, 0, 0.2) !important;
+        }
+        
+        #pp-panel-toggle:hover {
+            background:#19223A !important;
+            box-shadow:0 0 20px rgba(255, 214, 0, 0.5), 0 4px 12px rgba(255, 214, 0, 0.2) !important;
+            transform:translateY(-2px) !important;
+        }
+        
+        #pp-panel-toggle span {
+            display:block !important;
+            width:24px !important;
+            height:3px !important;
+            background:#FFD600 !important;
+            border-radius:2px !important;
+            transition:all 0.3s ease !important;
+        }
+        
+        #pp-sidepanel{position:fixed !important;top:0 !important;height:100vh !important;width:340px !important;background:#0B1320 !important;color:#F3F4F6 !important;box-shadow:0 6px 30px rgba(0,0,0,0.6) !important;z-index:10000 !important;transition:transform .32s ease !important;right:0 !important;}
+        #pp-sidepanel.close{transform:translateX(100%) !important;}
+        #pp-sidepanel.open{transform:translateX(0) !important;}
+        #pp-sidepanel .inner{padding:22px;overflow:auto;height:100%}
+        #pp-sidepanel h3{color:#FFD600;margin-bottom:12px}
+        /* Accordion buttons inside panel */
+        .pp-accordion{width:100%;text-align:right;background:transparent;border:1px solid transparent;color:#FFD600;padding:12px 14px;border-radius:8px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:'Cairo',sans-serif;font-size:16px;transition:background .18s ease,transform .12s ease,box-shadow .12s ease}
+        .pp-accordion:hover{background:#082033;transform:translateY(-2px);box-shadow:inset 0 0 0 2px rgba(0,0,0,0.12)}
+        .pp-accordion:active{transform:translateY(0);background:#061827}
+        .pp-accordion:focus,.pp-accordion:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(255,214,0,0.12);background:#082033}
+        .pp-panel-content{display:none;padding:10px 0 18px 0;border-bottom:1px solid rgba(255,255,255,0.03);color:#F3F4F6}
+        .pp-panel-content.open{display:block}
+        .pp-accordion .chev{font-size:14px;color:#F3F4F6;display:inline-block;transition:transform .18s ease}
+        .pp-accordion.active .chev{transform:rotate(90deg)}
+        @media (max-width:720px){
+            #pp-sidepanel{
+                width:100% !important; 
+                z-index:10000 !important;
+                right:0 !important;
+                transform:translateX(100%) !important;
+                display:block !important;
+            }
+            #pp-sidepanel.open{
+                transform:translateX(0) !important;
+            }
+            #pp-panel-toggle{
+                display:flex !important;
+                z-index:10001 !important;
+                position:fixed !important;
+                top:20px !important;
+                right:20px !important;
+            }
+        }
+
+        /* Feedback Modal */
+        #feedbackModal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+        }
+        #feedbackModal.show {
+            display: flex;
+        }
+        .feedback-modal-content {
+            background-color: #0F1820;
+            border: 2px solid #FFD600;
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .feedback-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .feedback-modal-header h2 {
+            color: #FFD600;
+            margin: 0;
+            font-size: 22px;
+        }
+        .feedback-modal-header button {
+            background: none;
+            border: none;
+            color: #FFD600;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        .feedback-form-group {
+            margin-bottom: 16px;
+        }
+        .feedback-form-group label {
+            display: block;
+            color: #FFD600;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .feedback-form-group input,
+        .feedback-form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: #19223A;
+            border: 1px solid #1A4A8A;
+            border-radius: 8px;
+            color: #FFFFFF;
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+        }
+        .feedback-form-group input::placeholder,
+        .feedback-form-group textarea::placeholder {
+            color: #F3F4F6;
+        }
+        .feedback-form-group input:focus,
+        .feedback-form-group textarea:focus {
+            outline: none;
+            border-color: #FFD600;
+            box-shadow: 0 0 8px rgba(255, 214, 0, 0.2);
+        }
+        .feedback-form-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .feedback-form-buttons button {
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+        }
+        .feedback-btn-submit {
+            background-color: #FFD600;
+            color: #19223A;
+        }
+        .feedback-btn-submit:hover {
+            background-color: #FFF000;
+        }
+        .feedback-btn-cancel {
+            background-color: #1A4A8A;
+            color: #FFD600;
+            border: 1px solid #FFD600;
+        }
+        .feedback-btn-cancel:hover {
+            background-color: #0F1820;
+        }
+        #feedbackStatus {
+            display: none;
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+        }
+        #feedbackStatus.success {
+            display: block;
+            background-color: rgba(16, 185, 129, 0.12);
+            border: 1px solid #0F766E;
+            color: #A7F3D0;
+        }
+    </style>
+</head>
+<body>
+    <!-- TEST BUTTON - REMOVE AFTER TESTING -->
+    <div style="position: fixed; top: 10px; left: 10px; background: red; color: white; padding: 10px; z-index: 999999; font-size: 20px; cursor: pointer;" onclick="alert('زر الاختبار يعمل!')">TEST</div>
+    
+    <div class="logo-section">
+        <img src="https://i.postimg.cc/L4t9fy31/flog-(1).png" alt="Parking Point Logo" class="logo">
+        <div class="logo-text">
+            <h1>Parking Point</h1>
+            <p class="description">منصة ذكية لحجز المواقف الشاغرة في الشركات والمجمعات التجارية</p>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="content">
+            <p class="tagline">ابحث عن موقفك بسهولة وحجزه مسبقًا مع مساعدك الذكي "بيب"</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 40px; max-width: 900px; margin-right: auto; margin-left: auto;">
+                <a href="biib.html" class="cta-button" style="text-decoration: none; display: flex; align-items: center; justify-content: center; padding: 14px 30px;">🤖 اسأل بيب</a>
+                <a href="parking.html" class="cta-button" style="text-decoration: none; display: flex; align-items: center; justify-content: center; padding: 14px 30px;">🗺️ خريطة المواقف</a>
+                <a href="booking.html" class="cta-button" style="text-decoration: none; display: flex; align-items: center; justify-content: center; padding: 14px 30px;">📅 حجز موقف</a>
+                <a href="profile.html" class="cta-button" style="text-decoration: none; display: flex; align-items: center; justify-content: center; padding: 14px 30px;">👤 ملفي الشخصي</a>
+                <a href="how.html" class="cta-button" style="text-decoration: none; display: flex; align-items: center; justify-content: center; padding: 14px 30px;">🚀 كيف يعمل</a>
+                <a href="#" onclick="openFeedbackModal(); return false;" class="cta-button" style="text-decoration: none; display: flex; align-items: center; justify-content: center; padding: 14px 30px;">💬 آرائك</a>
+            </div>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <h3>🗺️ خريطة ذكية</h3>
+                    <p>عرض فوري للمواقف الشاغرة في الموقع المختار</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🔔 إشعارات لطيفة</h3>
+                    <p>تنبيهات وإعلانات نصية مخصصة وسهلة</p>
+                </div>
+                <div class="feature-card">
+                    <h3>💳 حجز مدفوع</h3>
+                    <p>احجز موقفك مسبقًا بسهولة وأمان</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🤖 بيب الذكي</h3>
+                    <p>مساعد ذكي متاح 24/7 للإجابة على أسئلتك</p>
+                </div>
+                <div class="feature-card">
+                    <h3>⚡ سريع وآمن</h3>
+                    <p>تحديثات فورية وحساسات دقيقة في المواقف</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📱 متوافق</h3>
+                    <p>يعمل على جميع الأجهزة والشاشات</p>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <p>Parking Point - مستقبل النقل الحضري</p>
+                <p style="margin-top: 12px; font-size: 14px;">
+                    <a href="https://parking-point-qcxciwdgl-51danas-projects.vercel.app/" style="color: #FFD600; text-decoration: none; cursor: pointer;" onclick="navigator.clipboard.writeText('https://parking-point-qcxciwdgl-51danas-projects.vercel.app/'); alert('تم نسخ الرابط ✅'); return false;">📋 انسخ رابط الموقع</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Side panel (replaces footer) -->
+    <button id="pp-panel-toggle" aria-label="فتح المعلومات" style="position: fixed !important; top: 20px !important; right: 20px !important; width: 60px !important; height: 60px !important; background: red !important; border: 3px solid yellow !important; z-index: 99999 !important; display: flex !important; flex-direction: column !important; justify-content: center !important; align-items: center !important; gap: 6px !important; border-radius: 12px !important; cursor: pointer !important;">
+        <span style="display: block !important; width: 30px !important; height: 4px !important; background: yellow !important; border-radius: 2px !important;"></span>
+        <span style="display: block !important; width: 30px !important; height: 4px !important; background: yellow !important; border-radius: 2px !important;"></span>
+        <span style="display: block !important; width: 30px !important; height: 4px !important; background: yellow !important; border-radius: 2px !important;"></span>
+    </button>
+    <aside id="pp-sidepanel" aria-hidden="true">
+        <div class="inner">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                <h2 style="color:#FFD600;">معلومات التطبيق</h2>
+                <button onclick="togglePanel()" style="background:transparent;border:none;color:#FFD600;font-size:20px;cursor:pointer">✕</button>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr;gap:8px">
+                <button class="pp-accordion" data-target="about"><span>نبذة عن Parking Point</span><span class="chev">▸</span></button>
+                <div id="about" class="pp-panel-content">
+                    <p style="line-height:1.6;font-size:16px;margin-bottom:8px">مع التوسع العمراني المتسارع وزيادة أعداد المركبات، أصبحت مشكلة البحث عن مواقف السيارات من التحديات اليومية التي تواجه الأفراد، خصوصًا في المراكز التجارية والشركات الكبرى، حيث يترتب على ذلك هدر الوقت وزيادة الازدحام المروري واستهلاك الوقود. ومن هنا برزت الحاجة إلى حلول ذكية تعتمد على التقنيات الحديثة لتحسين إدارة مواقف السيارات وتسهيل تجربة المستخدم.</p>
+
+                    <p style="line-height:1.6;font-size:16px;margin-bottom:8px">يأتي هذا المشروع بعنوان Parking Point، وهو تطبيق ذكي يعتمد على الذكاء الاصطناعي وإنترنت الأشياء (IoT)، يهدف إلى إرشاد السائقين إلى أقرب موقف شاغر بشكل فوري، من خلال مستشعرات ذكية يتم تركيبها في مواقف عملاء النظام مثل المولات أو الشركات. تقوم هذه المستشعرات بجمع بيانات حالة المواقف وإرسالها إلى النظام، ليتم تحليلها وعرضها للمستخدم عبر التطبيق بطريقة سهلة وفعّالة.</p>
+
+                    <p style="line-height:1.6;font-size:16px;margin-bottom:8px">تكمن أهمية المشروع في مساهمته في تقليل الازدحام داخل مواقف السيارات، وخفض الوقت المهدور في البحث عن موقف مناسب، وتحسين انسيابية الحركة المرورية، إضافةً إلى دعم مفاهيم المدن الذكية والتحول الرقمي. كما يمكن تطوير النظام مستقبلًا ليشمل خاصية حجز المواقف عن بُعد، مما يعزز كفاءة استخدام المواقف ويرفع مستوى رضا المستخدمين.</p>
+
+                    <p style="line-height:1.6;font-size:16px;margin-bottom:8px">وقد تم اختيار هذا الموضوع نظرًا لأهميته العملية وارتباطه باحتياجات المجتمع، إضافةً إلى توافقه مع رؤية المملكة العربية السعودية 2030 التي تهدف إلى تعزيز الابتكار، وتوظيف الذكاء الاصطناعي، وتحسين جودة الحياة من خلال الحلول التقنية الذكية. ومن المتوقع أن يحقق المشروع نتائج إيجابية تتمثل في تحسين إدارة مواقف السيارات، وتقليل الازدحام، وتقديم نموذج تقني قابل للتطبيق والتطوير مستقبلًا.</p>
+                </div>
+
+                <button class="pp-accordion" data-target="support"><span>خدمة العملاء</span><span class="chev">▸</span></button>
+                <div id="support" class="pp-panel-content">
+                    <p style="font-size:14px;line-height:1.6">للدعم السريع تواصل معنا عبر الدردشة الحية أو الإيميل / الهاتف:</p>
+                    <ul style="list-style:none;padding:0;margin:8px 0;line-height:1.8">
+                        <li>دردشة: <a href="support.html" style="color:#FFD600;text-decoration:none;font-weight:700">افتح دردشة الدعم</a></li>
+                        <li>البريد: <a href="mailto:support@parkingpoint.com" style="color:#F3F4F6;text-decoration:none">support@parkingpoint.com</a></li>
+                        <li>الهاتف: <a href="tel:+966501234567" style="color:#F3F4F6;text-decoration:none">+966 50 123 4567</a></li>
+                    </ul>
+                </div>
+
+                <button class="pp-accordion" data-target="partners"><span>للشركات والمراكز</span><span class="chev">▸</span></button>
+                <div id="partners" class="pp-panel-content">
+                    <p style="font-size:14px;line-height:1.6">إذا كنت تمثل مركزًا تجاريًا أو شركة وترغب بتركيب مستشعرات أو التكامل مع نظامنا، تواصل معنا لتفعيل خدمتنا في موقعك.</p>
+                    <ul style="list-style:none;padding:0;margin:8px 0;line-height:1.8">
+                        <li>● الشركة الرئيسية — <a href="parking.html" style="color:#FFD600;text-decoration:none">تفاصيل</a></li>
+                        <li>● المجمع التجاري — <a href="parking.html" style="color:#FFD600;text-decoration:none">تفاصيل</a></li>
+                        <li>● مول الفرسان — <a href="parking.html" style="color:#FFD600;text-decoration:none">تفاصيل</a></li>
+                    </ul>
+                    <p style="margin-top:8px;font-size:13px;color:#F3F4F6">للتعاقد: <a href="mailto:partners@parkingpoint.com" style="color:#FFD600">partners@parkingpoint.com</a></p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Feedback Modal -->
+    <div id="feedbackModal">
+        <div class="feedback-modal-content">
+            <div class="feedback-modal-header">
+                <h2>💬 آرائك مهمة لنا</h2>
+                <button onclick="closeFeedbackModal()">✕</button>
+            </div>
+            <form id="feedbackForm" onsubmit="submitFeedback(event)">
+                <div class="feedback-form-group">
+                    <label>الاسم</label>
+                    <input type="text" name="name" placeholder="أدخل اسمك" required>
+                </div>
+                <div class="feedback-form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" name="email" placeholder="أدخل بريدك الإلكتروني" required>
+                </div>
+                <div class="feedback-form-group">
+                    <label>رسالتك</label>
+                    <textarea name="message" placeholder="شارك آرائك أو اقتراحاتك..." rows="5" required></textarea>
+                </div>
+                <div id="feedbackStatus"></div>
+                <div class="feedback-form-buttons">
+                    <button type="button" class="feedback-btn-cancel" onclick="closeFeedbackModal()">إغلاق</button>
+                    <button type="submit" class="feedback-btn-submit">أرسل الملاحظة</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Panel toggle logic (positions adapt to page direction)
+        const panel = document.getElementById('pp-sidepanel');
+        const toggle = document.getElementById('pp-panel-toggle');
+        function setPanelSide(){
+            const dir = document.documentElement.dir || 'ltr';
+            const side = dir === 'rtl' ? 'right' : 'left';
+            const opp = dir === 'rtl' ? 'left' : 'right';
+            // position toggle
+            toggle.style[side] = '20px';
+            toggle.style.top = '20px';
+            toggle.style[opp] = 'auto';
+            // position panel
+            panel.style[side] = '0';
+            panel.style[opp] = 'auto';
+            // closed state transform
+            panel.classList.add('close');
+            // adjust transform direction
+            if(side === 'right'){
+                panel.classList.remove('left-side');
+            } else {
+                panel.classList.add('left-side');
+            }
+        }
+        function togglePanel(){
+            const isOpen = panel.classList.contains('open');
+            if(isOpen){ 
+                panel.classList.remove('open'); 
+                panel.classList.add('close'); 
+                panel.setAttribute('aria-hidden','true'); 
+            }
+            else { 
+                panel.classList.remove('close'); 
+                panel.classList.add('open'); 
+                panel.setAttribute('aria-hidden','false'); 
+            }
+            console.log('Panel toggled:', isOpen ? 'closed' : 'opened');
+        }
+        // initial
+        setPanelSide();
+        console.log('Panel initialized');
+        toggle.addEventListener('click', function() {
+            console.log('Toggle clicked');
+            togglePanel();
+        });
+        // close panel on Escape
+        window.addEventListener('keydown', e=>{ if(e.key==='Escape') { panel.classList.remove('open'); panel.classList.add('close'); } });
+
+        // Accordion behavior: toggle content under each button
+        document.querySelectorAll('.pp-accordion').forEach(btn=>{
+            btn.addEventListener('click', ()=>{
+                const id = btn.getAttribute('data-target');
+                const content = document.getElementById(id);
+                const isOpen = content.classList.contains('open');
+                // close all contents and remove active state from buttons
+                document.querySelectorAll('.pp-panel-content').forEach(c=>c.classList.remove('open'));
+                document.querySelectorAll('.pp-accordion').forEach(b=>b.classList.remove('active'));
+                document.querySelectorAll('.pp-accordion .chev').forEach(ch=> ch.innerText='▸');
+                if(!isOpen){ 
+                    content.classList.add('open'); 
+                    btn.classList.add('active');
+                    btn.querySelector('.chev').innerText='▾'; 
+                }
+            });
+        });
+
+        // ensure panel side resets if dir changes
+        const observer = new MutationObserver(()=>setPanelSide());
+        observer.observe(document.documentElement,{attributes:true,attributeFilter:['dir']});
+
+        // Feedback Modal Functions
+        function openFeedbackModal() {
+            document.getElementById('feedbackModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeFeedbackModal() {
+            document.getElementById('feedbackModal').classList.remove('show');
+            document.body.style.overflow = 'auto';
+            document.getElementById('feedbackForm').reset();
+            document.getElementById('feedbackStatus').innerHTML = '';
+        }
+
+        function submitFeedback(event) {
+            event.preventDefault();
+            const form = document.getElementById('feedbackForm');
+            const data = {
+                name: form.name.value,
+                email: form.email.value,
+                message: form.message.value,
+                time: Date.now()
+            };
+            const key = 'pp_feedbacks';
+            const arr = localStorage.getItem(key) ? JSON.parse(localStorage.getItem(key)) : [];
+            arr.push(data);
+            localStorage.setItem(key, JSON.stringify(arr));
+            
+            const status = document.getElementById('feedbackStatus');
+            status.classList.add('success');
+            status.innerHTML = '✅ شكراً! تم استلام ملاحظتك بنجاح. سنتواصل معك قريباً.';
+            form.reset();
+            
+            setTimeout(() => {
+                closeFeedbackModal();
+            }, 2000);
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('feedbackModal').addEventListener('click', function(event) {
+            if (event.target === this) {
+                closeFeedbackModal();
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
