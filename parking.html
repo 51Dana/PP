@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>خريطة المواقف - Parking Point</title>
+    <title>مواقف فروع جامعة أم القرى - Parking Point</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -246,14 +246,15 @@
 </head>
 <body>
     <div class="header">
-        <h1>🗺️ خريطة المواقف</h1>
+        <h1>🗺️ مواقف جامعة أم القرى</h1>
         <a href="index.html" class="back-btn">← العودة</a>
     </div>
     
     <div class="container">
         <div class="search-bar">
-            <input id="parkingSearch" type="text" placeholder="ابحث عن موقف أو موقع...">
+            <input id="parkingSearch" type="text" placeholder="ابحث عن فرع أو موقع موقف...">
         </div>
+        <p style="color:#F3F4F6;margin:-16px 0 24px;line-height:1.7;">استعرض مواقع المواقف في المدينة الجامعية ومقار وفروع جامعة أم القرى. أعداد المواقف والأسعار المعروضة أدناه تجريبية وليست بيانات مباشرة.</p>
         
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:24px;">
             <div>
@@ -280,10 +281,9 @@
         </div>
 
         <div class="parking-grid">
-            <!-- الشركة الرئيسية -->
             <div class="parking-card">
                 <div class="parking-card-header">
-                    <h3>🏢 الشركة الرئيسية</h3>
+                    <h3>🏛️ المدينة الجامعية بالعابدية</h3>
                     <span class="status-badge available">متاح</span>
                 </div>
                 
@@ -306,15 +306,14 @@
                     <div class="availability-fill" style="width: 60%;">60%</div>
                 </div>
                 
-                <div class="distance">📍 الموقع: شارع النيل - الرياض</div>
+                <div class="distance">📍 جامعة أم القرى - مكة المكرمة</div>
                 
                 <button class="book-btn" onclick="location.href='booking.html'">احجز الآن</button>
             </div>
             
-            <!-- المجمع التجاري -->
             <div class="parking-card">
                 <div class="parking-card-header">
-                    <h3>🏪 المجمع التجاري</h3>
+                    <h3>🏫 مقر العزيزية</h3>
                     <span class="status-badge limited">محدود</span>
                 </div>
                 
@@ -337,15 +336,14 @@
                     <div class="availability-fill" style="width: 20%;">20%</div>
                 </div>
                 
-                <div class="distance">📍 الموقع: حي الورود - الرياض</div>
+                <div class="distance">📍 جامعة أم القرى - مكة المكرمة</div>
                 
                 <button class="book-btn" onclick="location.href='booking.html'">احجز الآن</button>
             </div>
             
-            <!-- مول الفرسان -->
             <div class="parking-card">
                 <div class="parking-card-header">
-                    <h3>🏬 مول الفرسان</h3>
+                    <h3>🏫 مقر الزاهر</h3>
                     <span class="status-badge full">ممتلئ</span>
                 </div>
                 
@@ -368,15 +366,14 @@
                     <div class="availability-fill" style="width: 0%;">0%</div>
                 </div>
                 
-                <div class="distance">📍 الموقع: شارع الرياض - الرياض</div>
+                <div class="distance">📍 جامعة أم القرى - مكة المكرمة</div>
                 
                 <button class="book-btn" disabled style="background-color: #6B7280; cursor: not-allowed;">ممتلئ</button>
             </div>
             
-            <!-- الفرع الثاني -->
             <div class="parking-card">
                 <div class="parking-card-header">
-                    <h3>🏢 الفرع الثاني</h3>
+                    <h3>🏫 فرع الجموم</h3>
                     <span class="status-badge available">متاح</span>
                 </div>
                 
@@ -399,15 +396,14 @@
                     <div class="availability-fill" style="width: 72%;">72%</div>
                 </div>
                 
-                <div class="distance">📍 الموقع: حي الملقا - الرياض</div>
+                <div class="distance">📍 جامعة أم القرى - محافظة الجموم</div>
                 
                 <button class="book-btn" onclick="location.href='booking.html'">احجز الآن</button>
             </div>
             
-            <!-- المستشفى التخصصي -->
             <div class="parking-card">
                 <div class="parking-card-header">
-                    <h3>🏥 المستشفى التخصصي</h3>
+                    <h3>🏫 فرع الليث</h3>
                     <span class="status-badge available">متاح</span>
                 </div>
                 
@@ -430,8 +426,36 @@
                     <div class="availability-fill" style="width: 56%;">56%</div>
                 </div>
                 
-                <div class="distance">📍 الموقع: حي السويدي - الرياض</div>
+                <div class="distance">📍 جامعة أم القرى - محافظة الليث</div>
                 
+                <button class="book-btn" onclick="location.href='booking.html'">احجز الآن</button>
+            </div>
+            <div class="parking-card">
+                <div class="parking-card-header">
+                    <h3>🏫 فرع القنفذة</h3>
+                    <span class="status-badge available">متاح</span>
+                </div>
+                <div class="parking-info">
+                    <div class="info-row"><span>المواقف المتاحة:</span><strong>10 / 18</strong></div>
+                    <div class="info-row"><span>السعر بالساعة:</span><strong>5 ريال</strong></div>
+                    <div class="info-row"><span>المسافة:</span><strong>—</strong></div>
+                </div>
+                <div class="availability-bar"><div class="availability-fill" style="width:56%;">56%</div></div>
+                <div class="distance">📍 جامعة أم القرى - محافظة القنفذة</div>
+                <button class="book-btn" onclick="location.href='booking.html'">احجز الآن</button>
+            </div>
+            <div class="parking-card">
+                <div class="parking-card-header">
+                    <h3>🏫 فرع أضم</h3>
+                    <span class="status-badge limited">محدود</span>
+                </div>
+                <div class="parking-info">
+                    <div class="info-row"><span>المواقف المتاحة:</span><strong>4 / 12</strong></div>
+                    <div class="info-row"><span>السعر بالساعة:</span><strong>4 ريال</strong></div>
+                    <div class="info-row"><span>المسافة:</span><strong>—</strong></div>
+                </div>
+                <div class="availability-bar"><div class="availability-fill" style="width:33%;">33%</div></div>
+                <div class="distance">📍 جامعة أم القرى - محافظة أضم</div>
                 <button class="book-btn" onclick="location.href='booking.html'">احجز الآن</button>
             </div>
         </div>

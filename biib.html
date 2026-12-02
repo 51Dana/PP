@@ -76,44 +76,54 @@
         }
         
         .biib-shell {
-            display: grid;
             grid-template-columns: minmax(0, 1fr) 280px;
-            gap: 20px;
+            display: flex;
+            flex: 1;
+            min-height: 0;
             padding: 20px;
         }
 
         .sidebar {
             background-color: #0F1820;
             border: 1px solid #1A4A8A;
-            border-radius: 16px;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin: 0 12px 12px;
         }
 
         .sidebar h2 {
             color: #FFD600;
-            margin-bottom: 8px;
             font-size: 18px;
         }
 
         .sidebar p {
             color: #F3F4F6;
             line-height: 1.6;
-            font-size: 14px;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .faq-list {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 10px 0 4px;
+            scrollbar-width: thin;
         }
 
         .faq-item {
+            flex: 0 0 auto;
             background-color: #19223A;
             border: 1px solid #1A4A8A;
-            border-radius: 12px;
+            border-radius: 999px;
             color: #F3F4F6;
-            padding: 12px 14px;
+            padding: 9px 14px;
             cursor: pointer;
             text-decoration: none;
             transition: all 0.2s ease;
-            font-size: 14px;
+            font: inherit;
+            font-size: 13px;
+            white-space: nowrap;
         }
 
         .faq-item:hover {
@@ -158,6 +168,7 @@
             border-radius: 12px;
             line-height: 1.5;
             word-wrap: break-word;
+            white-space: pre-wrap;
         }
         
         .message.bot .message-content {
@@ -216,6 +227,12 @@
             background-color: #FFF000;
             transform: translateY(-2px);
         }
+
+        .send-btn:disabled {
+            opacity: 0.6;
+            cursor: wait;
+            transform: none;
+        }
         
         .quick-buttons {
             display: grid;
@@ -243,6 +260,8 @@
         @media (max-width: 768px) {
             .header {flex-direction: column;align-items: flex-start;gap:12px;}
             .message-content {max-width: 100%;}
+            .biib-shell {padding: 10px 12px 12px;}
+            .sidebar {margin: 0 8px 8px;padding: 10px 12px;}
             .input-area {flex-direction: column;}
             .input-area button {width: 100%;}
             .quick-buttons {grid-template-columns: 1fr;}
@@ -262,74 +281,50 @@
     <div class="biib-shell">
         <div class="chat-container">
             <div class="messages" id="messagesContainer"></div>
-            
+
+            <aside class="sidebar" aria-label="الأسئلة الشائعة">
+                <h2>أسئلة شائعة</h2>
+                <p>اضغط على سؤال لإرساله إلى بيب.</p>
+                <div class="faq-list">
+                    <button type="button" class="faq-item" onclick="sendFAQ('كيف احجز موقف؟')">كيف احجز موقف؟</button>
+                    <button type="button" class="faq-item" onclick="sendFAQ('ما هي الأسعار؟')">ما هي الأسعار؟</button>
+                    <button type="button" class="faq-item" onclick="sendFAQ('أين أقرب موقف؟')">أين أقرب موقف؟</button>
+                    <button type="button" class="faq-item" onclick="sendFAQ('كيف أستخدم التطبيق في الجوال؟')">كيف أستخدم التطبيق في الجوال؟</button>
+                    <button type="button" class="faq-item" onclick="sendFAQ('أريد دعمًا')">أريد دعمًا</button>
+                </div>
+                <p>يعمل بيب بالذكاء الاصطناعي عند نشر الموقع على Vercel وإعداد المفتاح السري OPENAI_API_KEY.</p>
+            </aside>
+
             <div class="input-area">
                 <input type="text" id="messageInput" placeholder="اكتب رسالتك..." autocomplete="off">
-                <button class="send-btn" onclick="sendMessage()">إرسال</button>
+                <button id="sendButton" class="send-btn" onclick="sendMessage()">إرسال</button>
             </div>
         </div>
-
-        <aside class="sidebar">
-            <h2>أسئلة شائعة</h2>
-            <p>اضغط على أي سؤال لتجربة بيب بسرعة.</p>
-            <div class="faq-item" onclick="sendFAQ('كيف احجز موقف؟')">كيف احجز موقف؟</div>
-            <div class="faq-item" onclick="sendFAQ('ما هي الأسعار؟')">ما هي الأسعار؟</div>
-            <div class="faq-item" onclick="sendFAQ('أين أقرب موقف؟')">أين أقرب موقف؟</div>
-            <div class="faq-item" onclick="sendFAQ('كيف أستخدم التطبيق في الجوال؟')">كيف أستخدم التطبيق في الجوال؟</div>
-            <div class="faq-item" onclick="sendFAQ('أريد دعمًا')">أريد دعمًا</div>
-        </aside>
     </div>
     
     <script>
-        const responses = [
-            {
-                keys: ['مرحبا', 'أهلا', 'اهلا', 'هلا', 'السلام عليكم', 'السلام'],
-                answer: '👋 مرحباً! أنا بيب، مساعدك الذكي في Parking Point. كيف أستطيع مساعدتك اليوم؟'
-            },
-            {
-                keys: ['سعر', 'تكلفة', 'الأسعار', 'كم السعر', 'كم', 'الفلوس'],
-                answer: '💰 الأسعار الحالية:\n• 1 ساعة: 5 ريال\n• 2 ساعة: 9 ريال\n• 4 ساعات: 16 ريال\n• يوم كامل: 40 ريال'
-            },
-            {
-                keys: ['حجز', 'أحجز', 'حابة أحجز', 'طريقة الحجز', 'كيف احجز', 'اريد احجز', 'أريد احجز'],
-                answer: '📅 للحجز، انتقل إلى صفحة الحجز واختر الموقع، تاريخ الحجز، ووقت البداية. ثم اضغط زر التأكيد لإتمام العملية.'
-            },
-            {
-                keys: ['موقع', 'مواقع', 'المواقف', 'أين', 'خريطة', 'أقرب', 'قريب'],
-                answer: '🏢 لدينا الآن عدة مواقع:\n1. الشركة الرئيسية (12 موقف متاح)\n2. المجمع التجاري (8 مواقف متاحة)\n3. مول الفرسان (5 مواقف متاحة)\nيمكنك اختيار الموقع الأنسب في صفحة حجز المواقف.'
-            },
-            {
-                keys: ['دعم', 'مساعدة', 'شكوى', 'استفسار', 'خدمة العملاء'],
-                answer: '🆘 إذا كنت تحتاج دعمًا، انتقل إلى صفحة الدعم أو استخدم الدردشة هنا لأسئلة سريعة. نحن متواجدون دائمًا للمساعدة.'
-            },
-            {
-                keys: ['متوافق', 'جوال', 'هاتف', 'تطبيق', 'موبايل', 'شاشة'],
-                answer: '📱 التطبيق مصمم للعمل على الهاتف والموبايل. إذا واجهت أي مشكلة في العرض، أخبرني وسأساعدك بتحسينها.'
-            },
-            {
-                keys: ['دفع', 'طريقة الدفع', 'وسيلة الدفع', 'بطاقة', 'فيزا', 'ما الدفع'],
-                answer: '💳 يمكنك الدفع إلكترونيًا عبر البطاقة أو التحويل البنكي حسب الصفحة المخصصة. إذا أردت تفاصيل أكثر، أخبرني وسأوضح لك الإجراء.'
-            },
-            {
-                keys: ['شكر', 'شكرا', 'جزاك', 'يعطيك العافية', 'ممتن'],
-                answer: '😊 على الرحب والسعة! إذا أردت استفسارًا جديدًا، أنا هنا دائمًا.'
-            }
-        ];
-
         const CHAT_KEY = 'pp_biib_chat';
-        const defaultResponse = '🙂 آسف، لم أفهم تمامًا. جرب سؤال بيب عن: الأسعار، الحجز، المواقع، الدعم، أو طريقة الدفع.';
-
-        function normalizeText(text) {
-            return text.toLowerCase()
-                .replace(/[؟!.,،؛:\/\-\(\)\[\]"']/g, ' ')
-                .replace(/[\u064B-\u0652]/g, '')
-                .replace(/\s+/g, ' ')
-                .trim();
-        }
+        const WELCOME_MESSAGE = '👋 هلا فيك! أنا بيب، مساعد مواقف جامعة أم القرى. وش أقدر أساعدك فيه؟';
+        const LEGACY_WELCOME_MESSAGE = '👋 مرحباً! أنا بيب، مساعدك الذكي في Parking Point. كيف يمكنني مساعدتك اليوم؟';
+        const LEGACY_FALLBACK = '🙂 آسف، لم أفهم تمامًا. جرب سؤال بيب عن: الأسعار، الحجز، المواقع، الدعم، أو طريقة الدفع.';
 
         function loadChat() {
             const raw = localStorage.getItem(CHAT_KEY);
-            return raw ? JSON.parse(raw) : [];
+            let messages = raw ? JSON.parse(raw) : [];
+            let changed = false;
+            messages = messages.filter(message => {
+                if (message.sender === 'bot' && message.text === LEGACY_FALLBACK) {
+                    changed = true;
+                    return false;
+                }
+                return true;
+            });
+            if (messages[0] && messages[0].sender === 'bot' && messages[0].text === LEGACY_WELCOME_MESSAGE) {
+                messages[0].text = WELCOME_MESSAGE;
+                changed = true;
+            }
+            if (changed) saveChat(messages);
+            return messages;
         }
 
         function saveChat(messages) {
@@ -340,7 +335,10 @@
             const messagesContainer = document.getElementById('messagesContainer');
             const messageDiv = document.createElement('div');
             messageDiv.className = `message ${sender}`;
-            messageDiv.innerHTML = `<div class="message-content">${text}</div>`;
+            const content = document.createElement('div');
+            content.className = 'message-content';
+            content.textContent = text;
+            messageDiv.appendChild(content);
             messagesContainer.appendChild(messageDiv);
             messagesContainer.scrollTop = messagesContainer.scrollHeight;
             if (persist) {
@@ -355,28 +353,70 @@
             messagesContainer.innerHTML = '';
             const messages = loadChat();
             if (!messages.length) {
-                addMessage('👋 مرحباً! أنا بيب، مساعدك الذكي في Parking Point. كيف يمكنني مساعدتك اليوم؟', 'bot', true);
+                addMessage(WELCOME_MESSAGE, 'bot', true);
                 return;
             }
             messages.forEach(message => addMessage(message.text, message.sender, false));
         }
 
-        function getResponse(message) {
-            const normalized = normalizeText(message);
-            const matched = responses.find(item => item.keys.some(key => normalized.includes(normalizeText(key))));
-            return matched ? matched.answer : defaultResponse;
-        }
-
-        function sendMessage() {
+        async function sendMessage() {
             const input = document.getElementById('messageInput');
             const message = input.value.trim();
             if (!message) return;
             addMessage(message, 'user');
             input.value = '';
-            setTimeout(() => {
-                const response = getResponse(message);
-                addMessage(response, 'bot');
-            }, 500);
+            input.disabled = true;
+            document.getElementById('sendButton').disabled = true;
+            const loadingMessage = document.createElement('div');
+            loadingMessage.className = 'message bot';
+            loadingMessage.id = 'loadingMessage';
+            loadingMessage.innerHTML = '<div class="message-content">بيب يفكر...</div>';
+            document.getElementById('messagesContainer').appendChild(loadingMessage);
+            document.getElementById('messagesContainer').scrollTop =
+                document.getElementById('messagesContainer').scrollHeight;
+
+            try {
+                const messages = loadChat()
+                    .filter(item => item.sender === 'user' || item.sender === 'bot')
+                    .slice(-12)
+                    .map(item => ({
+                        role: item.sender === 'user' ? 'user' : 'assistant',
+                        content: item.text
+                    }));
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ messages })
+                });
+                let result;
+                try {
+                    result = await response.json();
+                } catch (error) {
+                    if (!response.ok) {
+                        throw new Error('تعذر الاتصال بخدمة بيب. تحقق من نشر الموقع على Vercel وإضافة OPENAI_API_KEY.');
+                    }
+                    throw new Error('وصل رد غير صالح من خدمة بيب.');
+                }
+                if (!response.ok) {
+                    throw new Error(result.error || 'تعذر الحصول على رد من بيب.');
+                }
+                if (typeof result.reply !== 'string' || !result.reply.trim()) {
+                    throw new Error('وصل رد غير صالح من خدمة الذكاء الاصطناعي.');
+                }
+                addMessage(result.reply.trim(), 'bot');
+            } catch (error) {
+                console.error('بيّب AI request failed:', error);
+                const message = error instanceof TypeError
+                    ? 'تعذر الاتصال بخدمة بيب. تحقق من اتصال الإنترنت وأن الموقع منشور مع إعداد خدمة الذكاء الاصطناعي.'
+                    : error.message;
+                addMessage(`⚠️ ${message}`, 'bot', false);
+            } finally {
+                const loading = document.getElementById('loadingMessage');
+                if (loading) loading.remove();
+                input.disabled = false;
+                document.getElementById('sendButton').disabled = false;
+                input.focus();
+            }
         }
 
         function sendFAQ(question) {

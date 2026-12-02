@@ -275,6 +275,78 @@
         .logout-btn:hover {
             background-color: #DC2626;
         }
+
+        .auth-card {
+            background-color: #0F1820;
+            border: 1px solid #1A4A8A;
+            border-radius: 12px;
+            padding: 28px;
+            max-width: 560px;
+            margin: 40px auto;
+        }
+
+        .auth-card h2 {
+            color: #FFD600;
+            margin-bottom: 12px;
+        }
+
+        .auth-card p {
+            color: #F3F4F6;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .auth-card label {
+            display: block;
+            color: #FFD600;
+            margin: 14px 0 6px;
+        }
+
+        .auth-card input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #1A4A8A;
+            border-radius: 8px;
+            background: #19223A;
+            color: #FFFFFF;
+            font: inherit;
+        }
+
+        .auth-card input:focus {
+            outline: none;
+            border-color: #FFD600;
+        }
+
+        .auth-card button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            border: 0;
+            border-radius: 8px;
+            background: #FFD600;
+            color: #19223A;
+            font: inherit;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .local-notice {
+            color: #F3F4F6;
+            background: #0F1820;
+            border: 1px solid #1A4A8A;
+            border-radius: 8px;
+            padding: 12px 16px;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .empty-bookings {
+            color: #F3F4F6;
+            background: #0F1820;
+            border: 1px solid #1A4A8A;
+            border-radius: 12px;
+            padding: 20px;
+        }
         
         @media (max-width: 768px) {
             .profile-section {
@@ -307,113 +379,142 @@
     </div>
     
     <div class="container">
-        <!-- قسم البيانات الشخصية -->
-        <div class="profile-section">
-            <div class="profile-avatar">👨</div>
-            <div class="profile-info">
-                <h2>محمد علي</h2>
-                <p>📱 الهاتف: +966 50 123 4567</p>
-                <p>✉️ البريد: mohammad@example.com</p>
-                <p>🆔 رقم اللوحة: 1234 أ ب ج</p>
-                <p>📅 تاريخ الانضمام: 15 ديسمبر 2024</p>
-                <button class="edit-btn">تعديل البيانات ✏️</button>
-            </div>
+        <div id="loginView" class="auth-card" style="display:none;">
+            <h2>أهلًا بك في Parking Point</h2>
+            <p>أدخل بياناتك ليظهر اسمك في ملفك الشخصي وتُحفظ حجوزاتك لهذا الحساب على هذا الجهاز.</p>
+            <form id="profileForm">
+                <label for="profileName">الاسم</label>
+                <input id="profileName" name="name" autocomplete="name" required>
+                <label for="profileEmail">البريد الإلكتروني</label>
+                <input id="profileEmail" name="email" type="email" autocomplete="email" required>
+                <label for="profilePlate">رقم لوحة السيارة (اختياري)</label>
+                <input id="profilePlate" name="plate" autocomplete="off">
+                <button type="submit">حفظ البيانات والدخول</button>
+            </form>
         </div>
-        
-        <!-- الإحصائيات -->
-        <div class="stats-grid">
-            <div class="stat-card">
-                <div class="stat-number">24</div>
-                <div class="stat-label">عدد الحجوزات</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number">156</div>
-                <div class="stat-label">ساعات مجموع</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number">4.8/5</div>
-                <div class="stat-label">التقييم</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number">485</div>
-                <div class="stat-label">النقاط</div>
-            </div>
-        </div>
-        
-        <!-- الحجوزات السابقة -->
-        <h2 class="section-title">الحجوزات السابقة</h2>
-        <div class="booking-list">
-            <div class="booking-item">
-                <div class="booking-details">
-                    <h3>🏢 الشركة الرئيسية</h3>
-                    <p>📅 أمس - 10:00 صباحًا إلى 2:00 مساءً</p>
-                    <p>💰 السعر: 20 ريال</p>
+
+        <div id="profileView" style="display:none;">
+            <p class="local-notice">هذا ملف تجريبي محفوظ في هذا المتصفح فقط، وليس تسجيل دخول موثقًا بحساب الجامعة.</p>
+            <div class="profile-section">
+                <div class="profile-avatar" aria-hidden="true">👤</div>
+                <div class="profile-info">
+                    <h2 id="displayName"></h2>
+                    <p id="displayEmail"></p>
+                    <p id="displayPlate"></p>
+                    <p id="displayJoined"></p>
+                    <button class="edit-btn" id="editProfileButton" type="button">تعديل البيانات ✏️</button>
                 </div>
-                <span class="booking-status completed">✓ مكتمل</span>
             </div>
-            
-            <div class="booking-item">
-                <div class="booking-details">
-                    <h3>🏪 المجمع التجاري</h3>
-                    <p>📅 الجمعة - 3:30 مساءً إلى 6:30 مساءً</p>
-                    <p>💰 السعر: 18 ريال</p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="bookingCount">0</div>
+                    <div class="stat-label">حجوزاتي المحفوظة</div>
                 </div>
-                <span class="booking-status completed">✓ مكتمل</span>
             </div>
-            
-            <div class="booking-item">
-                <div class="booking-details">
-                    <h3>🏢 الفرع الثاني</h3>
-                    <p>📅 غدًا - 9:00 صباحًا إلى 1:00 ظهرًا</p>
-                    <p>💰 السعر: 16 ريال</p>
-                </div>
-                <span class="booking-status active">🟢 نشط</span>
-            </div>
+
+            <h2 class="section-title">حجوزاتي</h2>
+            <div id="bookingList" class="booking-list"></div>
+            <button class="logout-btn" id="logoutButton" type="button">تسجيل الخروج من هذا الجهاز</button>
         </div>
-        
-        <!-- ملخص الدفع -->
-        <h2 class="section-title">ملخص الدفع</h2>
-        <div class="payment-section">
-            <div class="payment-row">
-                <span class="payment-label">الرصيد الحالي:</span>
-                <span class="payment-value">250 ريال</span>
-            </div>
-            <div class="payment-row">
-                <span class="payment-label">المصروفات هذا الشهر:</span>
-                <span class="payment-value">145 ريال</span>
-            </div>
-            <div class="payment-row">
-                <span class="payment-label">الخصومات المرتقبة:</span>
-                <span class="payment-value">25 ريال</span>
-            </div>
-            <div class="payment-row">
-                <span class="payment-label">النقاط المتراكمة:</span>
-                <span class="payment-value">485 نقطة</span>
-            </div>
-        </div>
-        
-        <!-- الإعدادات -->
-        <h2 class="section-title">الإعدادات</h2>
-        <div class="settings-grid">
-            <div class="setting-card">
-                <span class="setting-label">🔔 الإشعارات</span>
-                <span style="color: #10B981; font-weight: bold;">مفعّل</span>
-            </div>
-            <div class="setting-card">
-                <span class="setting-label">🌙 الوضع الليلي</span>
-                <span style="color: #FFFFFF; font-weight: bold;">مفعّل</span>
-            </div>
-            <div class="setting-card">
-                <span class="setting-label">🔐 الخصوصية</span>
-                <span style="color: #10B981; font-weight: bold;">محمي</span>
-            </div>
-            <div class="setting-card">
-                <span class="setting-label">📧 النشرة البريدية</span>
-                <span style="color: #10B981; font-weight: bold;">مفعّل</span>
-            </div>
-        </div>
-        
-        <button class="logout-btn" onclick="alert('تم تسجيل الخروج بنجاح!')">تسجيل الخروج</button>
     </div>
+
+    <script>
+        const PROFILE_KEY = 'pp_user_profile';
+        const BOOKING_KEY = 'pp_parking_bookings';
+
+        function loadProfile() {
+            const raw = localStorage.getItem(PROFILE_KEY);
+            return raw ? JSON.parse(raw) : null;
+        }
+
+        function renderBookings(profile) {
+            const bookings = JSON.parse(localStorage.getItem(BOOKING_KEY) || '[]');
+            const ownedBookings = bookings.filter(booking =>
+                booking.ownerEmail === profile.email ||
+                (!booking.ownerEmail && profile.plate && booking.plate === profile.plate)
+            );
+            const list = document.getElementById('bookingList');
+            document.getElementById('bookingCount').textContent = ownedBookings.length;
+            list.replaceChildren();
+
+            if (!ownedBookings.length) {
+                const empty = document.createElement('p');
+                empty.className = 'empty-bookings';
+                empty.textContent = 'لا توجد حجوزات مرتبطة بحسابك حتى الآن.';
+                list.appendChild(empty);
+                return;
+            }
+
+            ownedBookings.slice().reverse().forEach(booking => {
+                const item = document.createElement('article');
+                item.className = 'booking-item';
+                const details = document.createElement('div');
+                details.className = 'booking-details';
+                const location = document.createElement('h3');
+                location.textContent = booking.location;
+                const time = document.createElement('p');
+                time.textContent = `📅 ${booking.date} - ${booking.time}`;
+                const plate = document.createElement('p');
+                plate.textContent = `🆔 اللوحة: ${booking.plate}`;
+                const price = document.createElement('p');
+                price.textContent = `💰 الإجمالي التجريبي: ${booking.total} ريال`;
+                details.append(location, time, plate, price);
+                item.appendChild(details);
+                list.appendChild(item);
+            });
+        }
+
+        function showProfile(profile) {
+            document.getElementById('loginView').style.display = 'none';
+            document.getElementById('profileView').style.display = 'block';
+            document.getElementById('displayName').textContent = profile.name;
+            document.getElementById('displayEmail').textContent = `✉️ ${profile.email}`;
+            document.getElementById('displayPlate').textContent = profile.plate
+                ? `🆔 لوحة السيارة: ${profile.plate}`
+                : '🆔 لم تتم إضافة لوحة سيارة';
+            document.getElementById('displayJoined').textContent =
+                `📅 تاريخ إنشاء الملف: ${new Date(profile.createdAt).toLocaleDateString('ar-SA')}`;
+            renderBookings(profile);
+        }
+
+        document.getElementById('profileForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const previousProfile = loadProfile();
+            const profile = {
+                name: this.elements.name.value.trim(),
+                email: this.elements.email.value.trim().toLowerCase(),
+                plate: this.elements.plate.value.trim(),
+                createdAt: previousProfile ? previousProfile.createdAt : new Date().toISOString()
+            };
+            if (!profile.name || !profile.email) return;
+            localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+            showProfile(profile);
+        });
+
+        document.getElementById('editProfileButton').addEventListener('click', function() {
+            const profile = loadProfile();
+            if (!profile) return;
+            document.getElementById('profileForm').elements.name.value = profile.name;
+            document.getElementById('profileForm').elements.email.value = profile.email;
+            document.getElementById('profileForm').elements.plate.value = profile.plate || '';
+            document.getElementById('profileView').style.display = 'none';
+            document.getElementById('loginView').style.display = 'block';
+        });
+
+        document.getElementById('logoutButton').addEventListener('click', function() {
+            localStorage.removeItem(PROFILE_KEY);
+            document.getElementById('profileForm').reset();
+            document.getElementById('profileView').style.display = 'none';
+            document.getElementById('loginView').style.display = 'block';
+        });
+
+        const savedProfile = loadProfile();
+        if (savedProfile) {
+            showProfile(savedProfile);
+        } else {
+            document.getElementById('loginView').style.display = 'block';
+        }
+    </script>
 </body>
 </html>

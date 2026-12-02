@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>حجز موقف - Parking Point</title>
+    <title>حجز موقف في جامعة أم القرى - Parking Point</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -204,20 +204,37 @@
     </div>
     
     <div class="container">
-        <h2 style="color: #FFD600; margin-bottom: 24px; font-size: 20px;">اختر موقفك المفضل</h2>
+        <h2 style="color: #FFD600; margin-bottom: 8px; font-size: 20px;">اختر فرع جامعة أم القرى</h2>
+        <p style="color:#F3F4F6;margin-bottom:24px;line-height:1.7;">اختر الموقع الجامعي الذي ترغب بزيارته. هذا نموذج تجريبي؛ لا يؤكد الحجز توفر موقف فعليًا.</p>
         
         <div class="location-select">
-            <div class="location-card" onclick="selectLocation(this, 'الشركة الرئيسية')">
-                <h3>🏢 الشركة الرئيسية</h3>
-                <p style="color: #F3F4F6; font-size: 12px; margin-top: 8px;">12 موقف متاح</p>
+            <div class="location-card" onclick="selectLocation(this, 'المدينة الجامعية بالعابدية')">
+                <h3>🏛️ المدينة الجامعية بالعابدية</h3>
+                <p style="color: #F3F4F6; font-size: 12px; margin-top: 8px;">مكة المكرمة</p>
             </div>
-            <div class="location-card" onclick="selectLocation(this, 'المجمع التجاري')">
-                <h3>🏪 المجمع التجاري</h3>
-                <p style="color: #F3F4F6; font-size: 12px; margin-top: 8px;">8 مواقف متاحة</p>
+            <div class="location-card" onclick="selectLocation(this, 'مقر العزيزية')">
+                <h3>🏫 مقر العزيزية</h3>
+                <p style="color: #F3F4F6; font-size: 12px; margin-top: 8px;">مكة المكرمة</p>
             </div>
-            <div class="location-card" onclick="selectLocation(this, 'مول الفرسان')">
-                <h3>🏬 مول الفرسان</h3>
-                <p style="color: #F3F4F6; font-size: 12px; margin-top: 8px;">5 مواقف متاحة</p>
+            <div class="location-card" onclick="selectLocation(this, 'مقر الزاهر')">
+                <h3>🏫 مقر الزاهر</h3>
+                <p style="color: #F3F4F6; font-size: 12px; margin-top: 8px;">مكة المكرمة</p>
+            </div>
+            <div class="location-card" onclick="selectLocation(this, 'فرع الجموم')">
+                <h3>🏫 فرع الجموم</h3>
+                <p style="color: #F3F4F6; font-size: 12px; margin-top: 8px;">محافظة الجموم</p>
+            </div>
+            <div class="location-card" onclick="selectLocation(this, 'فرع الليث')">
+                <h3>🏫 فرع الليث</h3>
+                <p style="color: #F3F4F6; font-size: 12px; margin-top: 8px;">محافظة الليث</p>
+            </div>
+            <div class="location-card" onclick="selectLocation(this, 'فرع القنفذة')">
+                <h3>🏫 فرع القنفذة</h3>
+                <p style="color: #F3F4F6; font-size: 12px; margin-top: 8px;">محافظة القنفذة</p>
+            </div>
+            <div class="location-card" onclick="selectLocation(this, 'فرع أضم')">
+                <h3>🏫 فرع أضم</h3>
+                <p style="color: #F3F4F6; font-size: 12px; margin-top: 8px;">محافظة أضم</p>
             </div>
         </div>
         
@@ -243,7 +260,7 @@
             </div>
             
             <div class="form-group">
-                <label>مدة الحجز (ساعات):</label>
+                <label>مدة الحجز (ساعات) - سعر تجريبي:</label>
                 <select id="durationSelect" required>
                     <option>1 ساعة - 5 ريال</option>
                     <option>2 ساعة - 9 ريال</option>
@@ -264,13 +281,14 @@
                     <span id="duration">1 ساعة</span>
                 </div>
                 <div class="price-row">
-                    <span>رسوم التطبيق (10%):</span>
+                    <span>رسوم التطبيق التجريبية (10%):</span>
                     <span id="fee">0.50 ريال</span>
                 </div>
                 <div class="price-row total">
                     <span>المجموع:</span>
                     <span id="total">5.50 ريال</span>
                 </div>
+                <p style="color:#F3F4F6;font-size:13px;line-height:1.6;margin-top:12px;">الأسعار والرسوم الظاهرة لأغراض التجربة فقط، ولا تمثل رسومًا معتمدة من الجامعة.</p>
             </div>
             
             <div class="buttons">
@@ -294,6 +312,7 @@
             'يوم كامل - 40 ريال': { hours: 24, rate: 40 }
         };
         const BOOKING_KEY = 'pp_parking_bookings';
+        const PROFILE_KEY = 'pp_user_profile';
 
         function getBookings() {
             const raw = localStorage.getItem(BOOKING_KEY);
@@ -385,13 +404,15 @@
             const fee = +(durationData.rate * 0.1).toFixed(2);
             const total = +(durationData.rate + fee).toFixed(2);
             const bookings = getBookings();
+            const profile = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null');
             bookings.push({
                 location,
                 plate,
                 date,
                 time,
                 durationLabel,
-                total
+                total,
+                ownerEmail: profile ? profile.email : ''
             });
             saveBookings(bookings);
             renderBookings();
